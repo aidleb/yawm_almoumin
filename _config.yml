@@ -1,3 +1,39 @@
-title: My App Privacy Policy
-description: Official privacy policy and information of dayofbeleiver app
+# --- 1. Identité du site ---
+title: dayofbeleiver
+description: Politique de confidentialité et informations légales
+lang: fr-FR
+author:
+  name: smart.apps365
+  email: smart.apps365@gmail.com
+
+# --- 2. URLs (remplacez par vos informations) ---
+url: "https://aidleb.github.io"
+baseurl: "/yawm_almoumin" # Laissez vide ("") si le dépôt s'appelle votre-pseudo.github.io
+
+# --- 3. Apparence et Thème ---
 theme: jekyll-theme-cayman
+show_downloads: false # Masque les boutons "Download .zip / .tar.gz"
+
+# --- 4. Plugins officiels GitHub Pages ---
+plugins:
+  - jekyll-seo-tag      # Génère automatiquement les balises SEO et aperçus réseaux sociaux
+  - jekyll-sitemap      # Crée un fichier sitemap.xml pour Google
+  - jekyll-relative-links # Permet de lier d'autres fichiers .md facilement
+
+# --- 5. Réglages par défaut ---
+defaults:
+  - scope:
+      path: "" # S'applique à tous les fichiers du site
+    values:
+      layout: "default" # Évite d'avoir à répéter "layout: default" dans chaque page
+
+# --- 6. Moteur Markdown ---
+markdown: kramdown
+kramdown:
+  input: GFM            # Syntaxe GitHub Flavored Markdown (tableaux, listes de tâches)
+  auto_ids: true        # Génère des ancres automatiques sur chaque titre
+
+# --- 7. Fichiers ignorés lors de la publication ---
+exclude:
+  - README.md
+  - LICENSE
