@@ -2,7 +2,7 @@
 layout: default
 title: Politique de confidentialité — يوم المؤمن (Yawm Al-Mumin)
 ---
-
+**Langue :** 🇫🇷 Français | [🇬🇧 English](./en.html) | [🇸🇦 العربية](./ar.html)
 # Politique de confidentialité — يوم المؤمن (Yawm Al-Mumin)
 
 *Dernière mise à jour : 08/12/2026*
