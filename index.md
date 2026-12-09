@@ -2,63 +2,113 @@
 layout: default
 title: Politique de confidentialité — يوم المؤمن (Yawm Al-Mumin)
 ---
+
 **Langue :** 🇫🇷 Français | [🇬🇧 English](./en.html) | [🇸🇦 العربية](./ar.html)
+
 # Politique de confidentialité — يوم المؤمن (Yawm Al-Mumin)
 
-*Dernière mise à jour : 08/12/2026*
+*Dernière mise à jour : 09/12/2026*
 
-La présente politique de confidentialité décrit la manière dont l'application mobile **يوم المؤمن (Yawm Al-Mumin)** collecte, utilise et protège vos informations.
+La présente politique de confidentialité décrit la manière dont l'application mobile **يوم المؤمن (Yawm Al-Mumin)** (ci-après « l'Application »), éditée par **smart.apps365**, collecte, utilise, stocke et protège vos informations personnelles, conformément au Règlement Général sur la Protection des Données (RGPD) et aux exigences de Google Play.
 
 ---
 
 ## 1. Deux modes d'utilisation
 
-L'application vous laisse le choix entre deux modes :
+L'Application vous laisse le libre choix entre deux modes de fonctionnement :
 
-* **Mode Invité (hors ligne / local uniquement) :** Aucune donnée personnelle n'est collectée, transmise ni stockée sur un serveur distant. Toutes vos habitudes et préférences restent enregistrées exclusivement sur votre appareil.
-* **Mode Connecté (sauvegarde Cloud avec Google) :** Si vous choisissez de vous connecter avec votre compte Google, vos données sont synchronisées de manière sécurisée afin de les sauvegarder et de les retrouver sur vos appareils.
+- **Mode Invité (stockage local uniquement) :** Aucune donnée d'identité et aucun suivi personnel d'habitudes ne sont envoyés vers nos serveurs ou vers Firebase. Vos journaux d'adoration, préférences de lecture, marque-pages et rappels restent enregistrés exclusivement sur votre appareil.
+  *Note concernant le Mushaf :* lorsque vous ouvrez une page du Coran ou un Tafsir pour la première fois, l'Application télécharge le texte coranique certifié depuis des API publiques en lecture seule (de manière strictement anonyme, sans aucun identifiant personnel) puis le met en cache localement pour vos lectures hors ligne ultérieures.
+- **Mode Connecté (sauvegarde Cloud avec Google) :** Si vous choisissez volontairement d'activer la sauvegarde Cloud via votre compte Google, votre **consentement explicite** (case à cocher dédiée, non pré-cochée, conformément à l'article 9 du RGPD relatif aux données liées aux convictions religieuses) est requis avant toute connexion ou synchronisation. Si vous passez du Mode Invité au Mode Connecté, vos données locales sont migrées de manière sécurisée vers votre espace Cloud privé.
 
-## 2. Données collectées (uniquement en Mode Connecté)
+---
 
-Lorsque vous utilisez la connexion Google, l'application traite uniquement les données suivantes :
+## 2. Données traitées
 
-* **Informations de compte (via Google Sign-In et Firebase Authentication) :** identifiant technique unique (UID), nom d'affichage et adresse e-mail. Ces informations servent exclusivement à vous authentifier et à afficher votre profil dans l'application.
-* **Données d'activité enregistrées par l'utilisateur (via Google Cloud Firestore) :** suivi quotidien des prières (obligatoires et surérogatoires), objectifs et progression de lecture, mémorisation et révision du Coran (y compris la dernière sourate/page et vos notes personnelles de mémorisation), avancement des invocations (Adhkar) et compteurs de Tasbih.
+### A. Informations de compte (uniquement en Mode Connecté)
+Via **Google Sign-In (Jetpack Credential Manager)** et **Firebase Authentication** :
+- Identifiant technique unique (`UID`), nom d'affichage et adresse e-mail Google.
+- Ces informations servent uniquement à vous authentifier, sécuriser l'accès isolé à vos données et afficher votre profil dans l'Application.
 
-## 3. Autorisations de l'appareil
+### B. Données d'adoration et de suivi personnel saisies par l'utilisateur
+Stockées localement sur l'appareil en Mode Invité, et synchronisées sur **Google Cloud Firestore** en Mode Connecté :
+- **Prières :** statut quotidien des 5 prières obligatoires et des prières surérogatoires (Rawatib, Duha, Qiyam Al-Layl, Witr).
+- **Coran (Wird, Mémorisation et Révision) :** objectifs quotidiens, pages lues, progression et notes personnelles de mémorisation, séries consécutives (streaks) et liste de révision.
+- **Invocations et Tasbih :** avancement des Adhkar (réveil, matin, après les prières, soir, sommeil) et compteurs de Tasbih.
 
-L'application demande uniquement les autorisations réseau de base (`INTERNET` et `ACCESS_NETWORK_STATE`) nécessaires à la connexion Google et à la synchronisation Cloud.
+### C. Préférences du Mushaf, rappels et métadonnées techniques
+- **Préférences du Mushaf :** choix de la lecture (*riwaya* : **Hafs 'an 'Asim** ou **Warsh 'an Nafi'**), thème d'affichage (papier crème, jour, nuit), taille de police, dernière sourate/page consultée (1 à 604) et marque-page unique.
+- **Rappels quotidiens locaux :** activation, horaires choisis (Adhkar du matin, du soir, du sommeil et wird du Coran) et option de saut intelligent des rappels déjà accomplis.
+- **Métadonnées de conformité et synchronisation :** état d'achèvement de l'écran d'accueil, horodatage de votre consentement explicite RGPD (`gdprConsentGiven`, `gdprConsentTimestamp`), date de dernière activité (`lastActiveAt`) et horodatage de mise à jour (`updatedAt`).
 
-Elle n'accède pas à votre localisation, caméra, microphone, contacts, photos ou stockage externe.
+---
 
-## 4. Utilisation et partage des données
+## 3. Services tiers et API publiques utilisées
 
-* Vos données sont utilisées uniquement pour fournir les fonctionnalités de suivi personnel et de synchronisation de l'application.
-* Aucune publicité et aucun outil de suivi publicitaire ne sont intégrés.
-* Aucune donnée n'est vendue, louée ou partagée avec des tiers à des fins commerciales.
-* Les données synchronisées sont hébergées sur l'infrastructure sécurisée de **Google Firebase** (Authentication et Cloud Firestore), soumise à la [Politique de confidentialité de Google](https://policies.google.com/privacy).
+L'Application repose uniquement sur les services suivants :
+
+1. **Google Firebase (Authentication et Cloud Firestore) — uniquement en Mode Connecté :**
+   Hébergement et synchronisation sécurisés de votre compte et de vos données personnelles, soumis à la [Politique de confidentialité de Google](https://policies.google.com/privacy).
+2. **APIs publiques coraniques (lecture seule, requêtes anonymes) :**
+   - **AlQuran.cloud (`api.alquran.cloud`) :** récupération du texte certifié du Mushaf (lecture *Hafs 'an 'Asim*, 604 pages), de l'index des sourates et du *Tafsir Al-Muyassar*.
+   - **jsDelivr CDN / fawazahmed0 Quran API (`cdn.jsdelivr.net`, édition certifiée du Complexe du Roi Fahd `ara-quranwarsh`) :** récupération du texte certifié selon la lecture *Warsh 'an Nafi'*.
+   - **Protection de votre vie privée :** aucune donnée personnelle (nom, e-mail, UID, historique de prières ou habitudes) n'est jamais transmise à ces API. Comme pour toute connexion HTTPS standard, ces services peuvent traiter techniquement l'adresse IP de la requête selon leur propre politique de confidentialité. Les textes téléchargés sont mis en cache localement (base locale SQLite/Room séparée par *riwaya*) afin d'éviter des appels répétés et permettre la lecture hors ligne.
+
+**Zéro publicité et zéro pistage :**
+- L'Application ne contient **aucune publicité** et n'intègre **aucun SDK de suivi publicitaire ou d'analyse comportementale**.
+- Vos données ne sont **jamais vendues, louées ni partagées** avec des tiers à des fins commerciales ou marketing.
+
+---
+
+## 4. Autorisations de l'appareil (Android)
+
+L'Application applique le principe de minimisation des autorisations et utilise uniquement :
+
+- **`INTERNET` et `ACCESS_NETWORK_STATE` :** nécessaires pour l'authentification Google, la synchronisation Cloud (en Mode Connecté) et le téléchargement anonyme des pages du Mushaf et du Tafsir.
+- **`POST_NOTIFICATIONS` (facultative — Android 13+) :** demandée uniquement si vous activez les rappels quotidiens dans les paramètres. Les notifications sont planifiées et déclenchées **100 % localement** sur votre appareil, sans serveur de notifications push distant.
+- **`RECEIVE_BOOT_COMPLETED` :** permet de reprogrammer automatiquement vos rappels locaux après un redémarrage de l'appareil, une mise à jour de l'Application ou un changement de fuseau horaire.
+
+L'Application **n'accède jamais** à votre localisation GPS, caméra, microphone, contacts, SMS, photos ou stockage externe global.
+
+---
 
 ## 5. Sécurité des données
 
-* Les échanges entre l'application et les serveurs Firebase sont chiffrés en transit (`HTTPS/TLS`).
-* L'accès à votre base Cloud Firestore est strictement isolé par des règles de sécurité : seul votre compte authentifié peut lire ou modifier vos données.
+- Toutes les communications réseau (Firebase et API publiques coraniques) sont chiffrées en transit via **HTTPS/TLS**.
+- Les données stockées sur **Google Cloud Firestore** sont chiffrées au repos et protégées par des règles de sécurité strictes garantissant une isolation totale par utilisateur : seul votre compte authentifié peut lire, modifier ou supprimer ses propres documents.
+- L'exportation de vos données utilise un partage sécurisé temporaire (`FileProvider`) sans demander d'autorisation d'accès au stockage de l'appareil.
 
-## 6. Conservation et suppression des données
+---
 
-* **En Mode Invité :** vous pouvez supprimer toutes vos données à tout moment en effaçant les données de l'application dans les paramètres Android ou en désinstallant l'application.
-* **En Mode Connecté :** vos données sont conservées tant que votre compte reste actif. Vous pouvez demander la suppression complète et définitive de votre compte et de toutes les données associées à tout moment en envoyant un e-mail à [smart.apps365.contact@gmail.com](mailto:smart.apps365.contact@gmail.com) depuis l'adresse liée à votre compte Google. Votre demande sera traitée dans un délai maximum de 30 jours.
+## 6. Conservation et vos droits (RGPD : accès, exportation et suppression)
+
+Vous gardez un contrôle total sur vos données, à tout moment :
+
+- **Droit d'accès et de portabilité (Export JSON) :** depuis l'Application (*الإعدادات ← الخصوصية والبيانات ← تصدير بياناتي*), vous pouvez exporter et enregistrer une copie complète et lisible de vos données au format JSON (en Mode Invité comme en Mode Connecté).
+- **Droit à l'effacement immédiat dans l'Application :**
+  - *En Mode Invité :* vous pouvez effacer instantanément toutes vos données locales depuis *الإعدادات ← الخصوصية والبيانات*, en vidant les données de l'Application dans les paramètres Android ou en désinstallant l'Application.
+  - *En Mode Connecté :* vous pouvez supprimer immédiatement et définitivement votre compte ainsi que l'ensemble de vos données Cloud (Firestore + Firebase Authentication) et locales depuis *الإعدادات ← الخصوصية والبيانات ← حذف الحساب والبيانات نهائياً*.
+- **Demande de suppression par e-mail (hors application) :** vous pouvez également demander la suppression complète et définitive de votre compte et de toutes les données associées en écrivant à [smart.apps365.contact@gmail.com](mailto:smart.apps365.contact@gmail.com) depuis l'adresse e-mail liée à votre compte Google. Votre demande sera traitée dans un délai maximum de **30 jours**.
+- **Durée de conservation :** vos données locales sont conservées tant que vous ne les supprimez pas ; vos données Cloud sont conservées uniquement tant que votre compte reste actif et sont effacées de façon irréversible dès la suppression du compte.
+
+---
 
 ## 7. Confidentialité des enfants
 
-L'application convient à un public général et ne collecte pas sciemment de données personnelles auprès d'enfants de moins de 13 ans sans le consentement parental. Si vous pensez qu'un enfant nous a fourni des informations personnelles, contactez-nous afin que nous les supprimions.
+L'Application s'adresse à un public général et ne collecte pas sciemment de données personnelles auprès d'enfants de moins de 13 ans (ou de l'âge minimum légal applicable dans votre pays) sans le consentement d'un parent ou tuteur légal. Si vous pensez qu'un enfant nous a fourni des informations personnelles, veuillez nous contacter afin que nous procédions immédiatement à leur suppression.
+
+---
 
 ## 8. Modifications de cette politique
 
-Cette politique de confidentialité peut être mise à jour si de nouvelles fonctionnalités sont ajoutées à l'application. Toute modification sera publiée sur cette page avec une date de mise à jour actualisée.
+Cette politique de confidentialité peut être mise à jour afin de refléter l'évolution des fonctionnalités de l'Application ou des exigences légales. Toute modification sera publiée sur cette page avec la date de dernière mise à jour actualisée.
+
+---
 
 ## 9. Contact
 
-Pour toute question relative à cette politique de confidentialité ou pour exercer vos droits d'accès et de suppression de vos données, contactez le développeur :
+Pour toute question relative à cette politique de confidentialité ou pour exercer vos droits (accès, rectification, portabilité, retrait du consentement ou suppression), vous pouvez contacter l'éditeur :
 
-* **Nom / Éditeur :** smart.apps365
-* **E-mail :** [smart.apps365.contact@gmail.com](mailto:smart.apps365.contact@gmail.com)
+- **Éditeur :** smart.apps365
+- **E-mail :** [smart.apps365.contact@gmail.com](mailto:smart.apps365.contact@gmail.com)
+- **Page en ligne :** [https://aidleb.github.io/yawm_almoumin/](https://aidleb.github.io/yawm_almoumin/)
